@@ -4,16 +4,50 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AiloStrap — Công cụ ai_lo, rb_ai_strap &amp; Roblox Shader Pack</title>
-  <meta name="description" content="AiloStrap — Cổng tải chính thức bộ cài đặt ai_lo_Setup.exe, rb_ai_strap_setup.exe và 4 gói Roblox Shader Pack tối ưu FPS (D3D11, D3D10, D3D10.1, GLSL3, Vulkan)." />
+  <meta name="description" content="AiloStrap — Cổng tải chính thức AiloStrap (Roblox Bootstrapper &amp; tùy chỉnh FastFlag), ai_lo (Auto Clicker) và 4 gói Roblox Shader Pack tối ưu FPS (D3D11, D3D10, D3D10.1, GLSL3, Vulkan)." />
   <link rel="canonical" href="https://onguyenuan6-del.github.io/ailostrap/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://onguyenuan6-del.github.io/ailostrap/" />
   <meta property="og:title" content="AiloStrap — Công cụ ai_lo, rb_ai_strap &amp; Roblox Shader Pack" />
-  <meta property="og:description" content="Cổng tải chính thức ai_lo_Setup.exe, rb_ai_strap_setup.exe và 4 gói Roblox Shader Pack." />
+  <meta property="og:description" content="Cổng tải chính thức AiloStrap (tùy chỉnh Roblox FastFlag), ai_lo_Setup.exe và 4 gói Roblox Shader Pack." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .lang-toggle:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+    .lang-toggle .lang-opt {
+      opacity: 0.55;
+      transition: opacity 0.2s ease;
+    }
+    .lang-toggle .lang-opt.active {
+      opacity: 1;
+      color: #60a5fa;
+    }
+  </style>
 </head>
 <body>
   <div class="bg-glow" aria-hidden="true"></div>
@@ -33,19 +67,27 @@
       </a>
 
       <nav class="nav-links" aria-label="Điều hướng chính">
-        <a href="#apps">Phần mềm</a>
-        <a href="#shaders">Roblox Shaders</a>
-        <a href="#install">Hướng dẫn</a>
+        <a href="#apps" data-i18n="nav_apps">Phần mềm</a>
+        <a href="#shaders" data-i18n="nav_shaders">Roblox Shaders</a>
+        <a href="#install" data-i18n="nav_install">Hướng dẫn</a>
       </nav>
 
-      <a href="#apps" class="btn btn-sm btn-primary">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-          <polyline points="7 10 12 15 17 10" />
-          <line x1="12" y1="15" x2="12" y2="3" />
-        </svg>
-        Trung tâm tải về
-      </a>
+      <div class="nav-actions">
+        <button type="button" id="lang-toggle" class="lang-toggle" aria-label="Chuyển ngôn ngữ VN / EN">
+          <span class="lang-opt active" data-lang="vi">VN</span>
+          <span style="opacity:0.35">/</span>
+          <span class="lang-opt" data-lang="en">EN</span>
+        </button>
+
+        <a href="#apps" class="btn btn-sm btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span data-i18n="nav_cta">Trung tâm tải về</span>
+        </a>
+      </div>
     </div>
   </header>
 
@@ -54,32 +96,23 @@
       <div class="container hero-center">
         <div class="pill">
           <span class="pill-dot"></span>
-          Windows 10 / 11 (64-bit) • Bộ công cụ &amp; Shader tối ưu hiệu năng
+          <span data-i18n="hero_pill">Windows 10 / 11 (64-bit) • Bộ công cụ &amp; Shader tối ưu hiệu năng</span>
         </div>
 
-        <h1>Hệ sinh thái công cụ <span class="gradient-text">AiloStrap</span></h1>
+        <h1 data-i18n="hero_h1">Hệ sinh thái công cụ <span class="gradient-text">AiloStrap</span></h1>
 
-        <p class="hero-desc">
-          Tải về bộ cài đặt chính thức cho <strong>ai_lo</strong>, <strong>rb_ai_strap</strong> cùng 4 gói
+        <p class="hero-desc" data-i18n="hero_desc">
+          Tải về bộ cài đặt chính thức cho <strong>ai_lo</strong> (tự động nhấn chuột), <strong>AiloStrap</strong> (tùy chỉnh Roblox FastFlag) cùng 4 gói
           <strong>Roblox Shader Pack</strong> đã đóng gói đủ 5 backend (D3D11, D3D10, D3D10.1, GLSL3, Vulkan Desktop).
         </p>
 
         <div class="hero-actions">
-          <a href="#apps" class="btn btn-lg btn-primary">
+          <a href="#apps" class="btn btn-lg btn-primary" data-i18n="hero_btn_apps">
             Tải phần mềm (.exe)
           </a>
-          <a href="#shaders" class="btn btn-lg btn-secondary">
+          <a href="#shaders" class="btn btn-lg btn-secondary" data-i18n="hero_btn_shaders">
             Xem demo &amp; tải Shader (.zip)
           </a>
-        </div>
-
-        <div class="hero-meta">
-          <span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-            </svg>
-            Đầy đủ mã kiểm tra SHA-256
-          </span>
         </div>
       </div>
     </section>
@@ -87,8 +120,8 @@
     <section id="apps" class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <h2>Phần mềm dành cho Windows</h2>
-          <p>Hai công cụ độc lập — chọn tải bộ cài đặt phù hợp với nhu cầu sử dụng của bạn.</p>
+          <h2 data-i18n="apps_title">Phần mềm dành cho Windows</h2>
+          <p data-i18n="apps_sub">Hai công cụ độc lập — chọn tải bộ cài đặt phù hợp với nhu cầu sử dụng của bạn.</p>
         </div>
 
         <div class="apps-grid">
@@ -103,27 +136,27 @@
               </div>
               <div>
                 <h3>ai_lo</h3>
-                <p class="app-vendor">Phát hành bởi HH Tools • v1.0</p>
+                <p class="app-vendor" data-i18n="ailo_vendor">Phát hành bởi HH Tools • v1.0 • Tự động nhấn chuột</p>
               </div>
-              <span class="badge-verified">Sẵn sàng</span>
+              <span class="badge-verified" data-i18n="badge_ready">Sẵn sàng</span>
             </div>
 
-            <p class="app-desc">
-              Công cụ tự động nhấn chuột (Auto Clicker) gọn nhẹ cho Windows, đóng gói trọn bộ từ hệ thống Python Tools của HH Tools.
-              Cài đặt 1 chạm, không cần cấu hình môi trường thủ công.
+            <p class="app-desc" data-i18n="ailo_desc">
+              Công cụ <strong>tự động nhấn chuột (Auto Clicker)</strong> gọn nhẹ cho Windows, đóng gói trọn bộ từ hệ thống Python Tools của HH Tools.
+              Cài đặt 1 chạm, bật/tắt nhanh và không cần cấu hình môi trường thủ công.
             </p>
 
             <div class="spec-mini-list">
               <div class="spec-row">
-                <span>Tên tệp</span>
+                <span data-i18n="spec_filename">Tên tệp</span>
                 <code>ai_lo_Setup.exe</code>
               </div>
               <div class="spec-row">
-                <span>Dung lượng</span>
+                <span data-i18n="spec_size">Dung lượng</span>
                 <strong>21,4 MB (22.476.896 bytes)</strong>
               </div>
               <div class="spec-row">
-                <span>Hệ điều hành</span>
+                <span data-i18n="spec_os">Hệ điều hành</span>
                 <strong>Windows 10 / 11 (x64)</strong>
               </div>
             </div>
@@ -135,8 +168,8 @@
                 <line x1="12" y1="15" x2="12" y2="3" />
               </svg>
               <span>
-                <strong>Tải về ai_lo_Setup.exe (Auto Clicker)</strong>
-                <small>Tự động nhấn chuột (Auto Clicker) • Phiên bản 1.0 • 21,4 MB</small>
+                <strong data-i18n="ailo_btn_title">Tải về ai_lo_Setup.exe (Auto Clicker)</strong>
+                <small data-i18n="ailo_btn_sub">Tự động nhấn chuột • Phiên bản 1.0 • 21,4 MB</small>
               </span>
             </a>
           </article>
@@ -150,27 +183,27 @@
               </div>
               <div>
                 <h3>AiloStrap</h3>
-                <p class="app-vendor">Phát hành bởi AiloStrap • Trình khởi chạy &amp; quản lý</p>
+                <p class="app-vendor" data-i18n="strap_vendor">Roblox Bootstrapper &amp; FastFlag • rb_ai_strap</p>
               </div>
-              <span class="badge-verified">Sẵn sàng</span>
+              <span class="badge-verified" data-i18n="badge_ready">Sẵn sàng</span>
             </div>
 
-            <p class="app-desc">
-              Công cụ Roblox Bootstrapper &amp; tùy chỉnh FastFlag (FFlag) chuyên dụng cho Windows.
-              Hỗ trợ thiết lập nhanh, tối ưu khởi chạy và quản lý cấu hình trực quan.
+            <p class="app-desc" data-i18n="strap_desc">
+              Công cụ <strong>Roblox Bootstrapper &amp; tùy chỉnh FastFlag (FFlag)</strong> chuyên dụng cho Windows.
+              Hỗ trợ thiết lập nhanh, tối ưu FPS và quản lý cấu hình Roblox trực quan.
             </p>
 
             <div class="spec-mini-list">
               <div class="spec-row">
-                <span>Tên tệp</span>
+                <span data-i18n="spec_filename">Tên tệp</span>
                 <code>rb_ai_strap_setup.exe</code>
               </div>
               <div class="spec-row">
-                <span>Dung lượng</span>
+                <span data-i18n="spec_size">Dung lượng</span>
                 <strong>64,6 MB</strong>
               </div>
               <div class="spec-row">
-                <span>Hệ điều hành</span>
+                <span data-i18n="spec_os">Hệ điều hành</span>
                 <strong>Windows 10 / 11 (x64)</strong>
               </div>
             </div>
@@ -182,8 +215,8 @@
                 <line x1="12" y1="15" x2="12" y2="3" />
               </svg>
               <span>
-                <strong>Tải về rb_ai_strap_setup.exe</strong>
-                <small>Bộ cài đặt • 64,6 MB</small>
+                <strong data-i18n="strap_btn_title">Tải về AiloStrap (Setup)</strong>
+                <small data-i18n="strap_btn_sub">Tùy chỉnh Roblox FastFlag • 64,6 MB</small>
               </span>
             </a>
           </article>
@@ -194,8 +227,8 @@
     <section id="shaders" class="section">
       <div class="container">
         <div class="section-head">
-          <h2>Roblox Shader Pack (4 mức tối ưu)</h2>
-          <p>
+          <h2 data-i18n="shaders_title">Roblox Shader Pack (4 mức tối ưu)</h2>
+          <p data-i18n="shaders_sub">
             Mỗi gói <code>.zip</code> đã gộp sẵn cả 5 bản <strong>D3D11</strong>, <strong>D3D10</strong>, <strong>D3D10.1</strong>,
             <strong>GLSL3</strong> và <strong>Vulkan Desktop</strong> với checksum <code>.pack</code> đã được tính lại đầy đủ.
           </p>
@@ -203,16 +236,16 @@
 
         <div class="video-showcase">
           <div class="video-meta">
-            <span class="pill-small">Video Demo Thực Tế</span>
-            <h3>Xem trước hiệu quả làm mượt &amp; tối ưu Shader</h3>
-            <p>
+            <span class="pill-small" data-i18n="video_pill">Video Demo Thực Tế</span>
+            <h3 data-i18n="video_title">Xem trước hiệu quả làm mượt &amp; tối ưu Shader</h3>
+            <p data-i18n="video_desc">
               Đoạn video minh họa hiệu ứng làm mờ chi tiết bề mặt (LOD bias) giúp giảm tải GPU,
               giữ giao diện UI và độ sáng cảnh chính ổn định khi chơi Roblox.
             </p>
             <ul class="video-highlights">
-              <li>Đủ 5 renderer: <code>shaders_d3d11.pack</code>, <code>d3d10</code>, <code>d3d10_1</code>, <code>glsl3</code>, <code>vulkan_desktop</code></li>
-              <li>2 mức làm mờ: <strong>32px</strong> (LOD bias +5.0) và <strong>1px</strong> (LOD bias +10.0)</li>
-              <li>Tùy chọn giữ 100% hiệu ứng hoặc tắt 0% Particle 3D, Trail, SunRays &amp; Bloom</li>
+              <li data-i18n="video_li_1">Đủ 5 renderer: <code>shaders_d3d11.pack</code>, <code>d3d10</code>, <code>d3d10_1</code>, <code>glsl3</code>, <code>vulkan_desktop</code></li>
+              <li data-i18n="video_li_2">2 mức làm mờ: <strong>32px</strong> (LOD bias +5.0) và <strong>1px</strong> (LOD bias +10.0)</li>
+              <li data-i18n="video_li_3">Tùy chọn giữ 100% hiệu ứng hoặc tắt 0% Particle 3D, Trail, SunRays &amp; Bloom</li>
             </ul>
           </div>
 
@@ -227,72 +260,72 @@
         <div class="shaders-grid">
           <article class="shader-card">
             <div class="shader-head">
-              <span class="shader-badge">Loại 1 • 32px</span>
+              <span class="shader-badge" data-i18n="s1_badge">Loại 1 • 32px</span>
               <span class="shader-size">18,5 MB</span>
             </div>
             <h3>bias5_32px</h3>
-            <p class="shader-desc">
+            <p class="shader-desc" data-i18n="s1_desc">
               Mức <strong>32px</strong> (<code>LOD bias +5.0</code>, <code>grad * 32.0</code>), giữ nguyên <strong>100% hiệu ứng</strong> gốc của game.
             </p>
             <ul class="shader-specs">
-              <li>Gộp đủ 5 gói <code>.pack</code></li>
-              <li>Giữ nguyên Particle, Trail, SunRays, Bloom</li>
+              <li data-i18n="s_pack_5">Gộp đủ 5 gói <code>.pack</code></li>
+              <li data-i18n="s_keep_fx">Giữ nguyên Particle, Trail, SunRays, Bloom</li>
             </ul>
-            <a href="https://github.com/onguyenuan6-del/ailostrap/releases/download/v1.0/bias5_32px.zip" download="bias5_32px.zip" class="btn btn-md btn-primary btn-block download-trigger" data-label="bias5_32px.zip (18,5 MB)">
+            <a href="https://github.com/onguyenuan6-del/ailostrap/releases/download/v1.0/bias5_32px.zip" download="bias5_32px.zip" class="btn btn-md btn-primary btn-block download-trigger" data-label="bias5_32px.zip (18,5 MB)" data-i18n="s1_btn">
               Tải bias5_32px.zip
             </a>
           </article>
 
           <article class="shader-card">
             <div class="shader-head">
-              <span class="shader-badge shader-badge-accent">Loại 2 • 32px + 0% FX</span>
+              <span class="shader-badge shader-badge-accent" data-i18n="s2_badge">Loại 2 • 32px + 0% FX</span>
               <span class="shader-size">18,5 MB</span>
             </div>
             <h3>bias5_32px_0percent</h3>
-            <p class="shader-desc">
+            <p class="shader-desc" data-i18n="s2_desc">
               Mức <strong>32px</strong> (<code>LOD bias +5.0</code>, <code>grad * 32.0</code>), tắt <strong>0% hiệu ứng</strong> (nhân <code>0.0</code> Particle 3D trừ UI, Trail, SunRays, Bloom).
             </p>
             <ul class="shader-specs">
-              <li>Gộp đủ 5 gói <code>.pack</code></li>
-              <li>Giữ nguyên độ sáng cảnh chính &amp; UI</li>
+              <li data-i18n="s_pack_5">Gộp đủ 5 gói <code>.pack</code></li>
+              <li data-i18n="s_keep_ui">Giữ nguyên độ sáng cảnh chính &amp; UI</li>
             </ul>
-            <a href="https://github.com/onguyenuan6-del/ailostrap/releases/download/v1.0/bias5_32px_0percent.zip" download="bias5_32px_0percent.zip" class="btn btn-md btn-primary btn-block download-trigger" data-label="bias5_32px_0percent.zip (18,5 MB)">
+            <a href="https://github.com/onguyenuan6-del/ailostrap/releases/download/v1.0/bias5_32px_0percent.zip" download="bias5_32px_0percent.zip" class="btn btn-md btn-primary btn-block download-trigger" data-label="bias5_32px_0percent.zip (18,5 MB)" data-i18n="s2_btn">
               Tải bias5_32px_0percent.zip
             </a>
           </article>
 
           <article class="shader-card">
             <div class="shader-head">
-              <span class="shader-badge">Loại 3 • 1px</span>
+              <span class="shader-badge" data-i18n="s3_badge">Loại 3 • 1px</span>
               <span class="shader-size">18,5 MB</span>
             </div>
             <h3>bias10_1px</h3>
-            <p class="shader-desc">
+            <p class="shader-desc" data-i18n="s3_desc">
               Mức <strong>1px</strong> (<code>LOD bias +10.0</code>, <code>grad * 1024.0</code>), giữ nguyên <strong>100% hiệu ứng</strong> gốc của game.
             </p>
             <ul class="shader-specs">
-              <li>Gộp đủ 5 gói <code>.pack</code></li>
-              <li>Giữ nguyên Particle, Trail, SunRays, Bloom</li>
+              <li data-i18n="s_pack_5">Gộp đủ 5 gói <code>.pack</code></li>
+              <li data-i18n="s_keep_fx">Giữ nguyên Particle, Trail, SunRays, Bloom</li>
             </ul>
-            <a href="https://github.com/onguyenuan6-del/ailostrap/releases/download/v1.0/bias10_1px.zip" download="bias10_1px.zip" class="btn btn-md btn-primary btn-block download-trigger" data-label="bias10_1px.zip (18,5 MB)">
+            <a href="https://github.com/onguyenuan6-del/ailostrap/releases/download/v1.0/bias10_1px.zip" download="bias10_1px.zip" class="btn btn-md btn-primary btn-block download-trigger" data-label="bias10_1px.zip (18,5 MB)" data-i18n="s3_btn">
               Tải bias10_1px.zip
             </a>
           </article>
 
           <article class="shader-card">
             <div class="shader-head">
-              <span class="shader-badge shader-badge-accent">Loại 4 • 1px + 0% FX</span>
+              <span class="shader-badge shader-badge-accent" data-i18n="s4_badge">Loại 4 • 1px + 0% FX</span>
               <span class="shader-size">18,5 MB</span>
             </div>
             <h3>bias10_1px_0percent</h3>
-            <p class="shader-desc">
+            <p class="shader-desc" data-i18n="s4_desc">
               Mức <strong>1px</strong> (<code>LOD bias +10.0</code>, <code>grad * 1024.0</code>), tắt <strong>0% hiệu ứng</strong> (Particle 3D trừ UI, Trail, SunRays, Bloom).
             </p>
             <ul class="shader-specs">
-              <li>Gộp đủ 5 gói <code>.pack</code></li>
-              <li>Giữ nguyên độ sáng cảnh chính &amp; UI</li>
+              <li data-i18n="s_pack_5">Gộp đủ 5 gói <code>.pack</code></li>
+              <li data-i18n="s_keep_ui">Giữ nguyên độ sáng cảnh chính &amp; UI</li>
             </ul>
-            <a href="https://github.com/onguyenuan6-del/ailostrap/releases/download/v1.0/bias10_1px_0percent.zip" download="bias10_1px_0percent.zip" class="btn btn-md btn-primary btn-block download-trigger" data-label="bias10_1px_0percent.zip (18,5 MB)">
+            <a href="https://github.com/onguyenuan6-del/ailostrap/releases/download/v1.0/bias10_1px_0percent.zip" download="bias10_1px_0percent.zip" class="btn btn-md btn-primary btn-block download-trigger" data-label="bias10_1px_0percent.zip (18,5 MB)" data-i18n="s4_btn">
               Tải bias10_1px_0percent.zip
             </a>
           </article>
@@ -303,25 +336,25 @@
     <section id="install" class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <h2>Hướng dẫn cài đặt nhanh</h2>
-          <p>Áp dụng cho cả trình cài đặt phần mềm và các gói Roblox Shader Pack.</p>
+          <h2 data-i18n="install_title">Hướng dẫn cài đặt nhanh</h2>
+          <p data-i18n="install_sub">Áp dụng cho cả trình cài đặt phần mềm và các gói Roblox Shader Pack.</p>
         </div>
 
         <div class="steps-grid">
           <div class="step-card">
             <span class="step-num">01</span>
-            <h3>Cài đặt phần mềm (.exe)</h3>
-            <p>Tải <code>ai_lo_Setup.exe</code> hoặc <code>rb_ai_strap_setup.exe</code> rồi mở file để cài đặt. Nếu gặp SmartScreen, chọn <em>More info → Run anyway</em>.</p>
+            <h3 data-i18n="step1_title">Cài đặt phần mềm (.exe)</h3>
+            <p data-i18n="step1_desc">Tải <code>ai_lo_Setup.exe</code> (tự động nhấn chuột) hoặc <strong>AiloStrap</strong> (<code>rb_ai_strap_setup.exe</code> — tùy chỉnh FastFlag) rồi mở file để cài đặt. Nếu gặp SmartScreen, chọn <em>More info → Run anyway</em>.</p>
           </div>
           <div class="step-card">
             <span class="step-num">02</span>
-            <h3>Giải nén gói Shader (.zip)</h3>
-            <p>Chọn 1 trong 4 gói Shader phù hợp với cấu hình máy, giải nén file <code>.zip</code> để lấy toàn bộ 5 file <code>.pack</code>.</p>
+            <h3 data-i18n="step2_title">Giải nén gói Shader (.zip)</h3>
+            <p data-i18n="step2_desc">Chọn 1 trong 4 gói Shader phù hợp với cấu hình máy, giải nén file <code>.zip</code> để lấy toàn bộ 5 file <code>.pack</code>.</p>
           </div>
           <div class="step-card">
             <span class="step-num">03</span>
-            <h3>Chép vào thư mục Roblox</h3>
-            <p>Chép các file <code>.pack</code> đã giải nén vào thư mục <code>shaders</code> của Roblox (hoặc nạp qua FastFlag/Bootstrap) và khởi động lại game.</p>
+            <h3 data-i18n="step3_title">Chép vào thư mục Roblox</h3>
+            <p data-i18n="step3_desc">Chép các file <code>.pack</code> đã giải nén vào thư mục <code>shaders</code> của Roblox (hoặc nạp qua FastFlag/AiloStrap) và khởi động lại game.</p>
           </div>
         </div>
       </div>
@@ -330,13 +363,165 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <p>© 2026 <strong>AiloStrap</strong> — Phân phối chính thức <strong>ai_lo</strong>, <strong>rb_ai_strap</strong> &amp; <strong>Roblox Shader Pack</strong>.</p>
-      <a href="#top" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">Về đầu trang ↑</a>
+      <p data-i18n="footer_copy">© 2026 <strong>AiloStrap</strong> — Phân phối chính thức <strong>AiloStrap</strong>, <strong>ai_lo</strong> &amp; <strong>Roblox Shader Pack</strong>.</p>
+      <a href="#top" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;" data-i18n="footer_top">Về đầu trang ↑</a>
     </div>
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="app.js"></script>
+  <script>
+    (function () {
+      const translations = {
+        vi: {
+          title: "AiloStrap — Công cụ ai_lo, rb_ai_strap & Roblox Shader Pack",
+          nav_apps: "Phần mềm",
+          nav_shaders: "Roblox Shaders",
+          nav_install: "Hướng dẫn",
+          nav_cta: "Trung tâm tải về",
+          hero_pill: "Windows 10 / 11 (64-bit) • Bộ công cụ &amp; Shader tối ưu hiệu năng",
+          hero_h1: 'Hệ sinh thái công cụ <span class="gradient-text">AiloStrap</span>',
+          hero_desc: 'Tải về bộ cài đặt chính thức cho <strong>ai_lo</strong> (tự động nhấn chuột), <strong>AiloStrap</strong> (tùy chỉnh Roblox FastFlag) cùng 4 gói <strong>Roblox Shader Pack</strong> đã đóng gói đủ 5 backend (D3D11, D3D10, D3D10.1, GLSL3, Vulkan Desktop).',
+          hero_btn_apps: "Tải phần mềm (.exe)",
+          hero_btn_shaders: "Xem demo &amp; tải Shader (.zip)",
+          apps_title: "Phần mềm dành cho Windows",
+          apps_sub: "Hai công cụ độc lập — chọn tải bộ cài đặt phù hợp với nhu cầu sử dụng của bạn.",
+          ailo_vendor: "Phát hành bởi HH Tools • v1.0 • Tự động nhấn chuột",
+          badge_ready: "Sẵn sàng",
+          ailo_desc: "Công cụ <strong>tự động nhấn chuột (Auto Clicker)</strong> gọn nhẹ cho Windows, đóng gói trọn bộ từ hệ thống Python Tools của HH Tools. Cài đặt 1 chạm, bật/tắt nhanh và không cần cấu hình môi trường thủ công.",
+          spec_filename: "Tên tệp",
+          spec_size: "Dung lượng",
+          spec_os: "Hệ điều hành",
+          ailo_btn_title: "Tải về ai_lo_Setup.exe (Auto Clicker)",
+          ailo_btn_sub: "Tự động nhấn chuột • Phiên bản 1.0 • 21,4 MB",
+          strap_vendor: "Roblox Bootstrapper &amp; FastFlag • rb_ai_strap",
+          strap_desc: "Công cụ <strong>Roblox Bootstrapper &amp; tùy chỉnh FastFlag (FFlag)</strong> chuyên dụng cho Windows. Hỗ trợ thiết lập nhanh, tối ưu FPS và quản lý cấu hình Roblox trực quan.",
+          strap_btn_title: "Tải về AiloStrap (Setup)",
+          strap_btn_sub: "Tùy chỉnh Roblox FastFlag • 64,6 MB",
+          shaders_title: "Roblox Shader Pack (4 mức tối ưu)",
+          shaders_sub: 'Mỗi gói <code>.zip</code> đã gộp sẵn cả 5 bản <strong>D3D11</strong>, <strong>D3D10</strong>, <strong>D3D10.1</strong>, <strong>GLSL3</strong> và <strong>Vulkan Desktop</strong> với checksum <code>.pack</code> đã được tính lại đầy đủ.',
+          video_pill: "Video Demo Thực Tế",
+          video_title: "Xem trước hiệu quả làm mượt &amp; tối ưu Shader",
+          video_desc: "Đoạn video minh họa hiệu ứng làm mờ chi tiết bề mặt (LOD bias) giúp giảm tải GPU, giữ giao diện UI và độ sáng cảnh chính ổn định khi chơi Roblox.",
+          video_li_1: "Đủ 5 renderer: <code>shaders_d3d11.pack</code>, <code>d3d10</code>, <code>d3d10_1</code>, <code>glsl3</code>, <code>vulkan_desktop</code>",
+          video_li_2: "2 mức làm mờ: <strong>32px</strong> (LOD bias +5.0) và <strong>1px</strong> (LOD bias +10.0)",
+          video_li_3: "Tùy chọn giữ 100% hiệu ứng hoặc tắt 0% Particle 3D, Trail, SunRays &amp; Bloom",
+          s1_badge: "Loại 1 • 32px",
+          s1_desc: "Mức <strong>32px</strong> (<code>LOD bias +5.0</code>, <code>grad * 32.0</code>), giữ nguyên <strong>100% hiệu ứng</strong> gốc của game.",
+          s1_btn: "Tải bias5_32px.zip",
+          s2_badge: "Loại 2 • 32px + 0% FX",
+          s2_desc: "Mức <strong>32px</strong> (<code>LOD bias +5.0</code>, <code>grad * 32.0</code>), tắt <strong>0% hiệu ứng</strong> (nhân <code>0.0</code> Particle 3D trừ UI, Trail, SunRays, Bloom).",
+          s2_btn: "Tải bias5_32px_0percent.zip",
+          s3_badge: "Loại 3 • 1px",
+          s3_desc: "Mức <strong>1px</strong> (<code>LOD bias +10.0</code>, <code>grad * 1024.0</code>), giữ nguyên <strong>100% hiệu ứng</strong> gốc của game.",
+          s3_btn: "Tải bias10_1px.zip",
+          s4_badge: "Loại 4 • 1px + 0% FX",
+          s4_desc: "Mức <strong>1px</strong> (<code>LOD bias +10.0</code>, <code>grad * 1024.0</code>), tắt <strong>0% hiệu ứng</strong> (Particle 3D trừ UI, Trail, SunRays, Bloom).",
+          s4_btn: "Tải bias10_1px_0percent.zip",
+          s_pack_5: "Gộp đủ 5 gói <code>.pack</code>",
+          s_keep_fx: "Giữ nguyên Particle, Trail, SunRays, Bloom",
+          s_keep_ui: "Giữ nguyên độ sáng cảnh chính &amp; UI",
+          install_title: "Hướng dẫn cài đặt nhanh",
+          install_sub: "Áp dụng cho cả trình cài đặt phần mềm và các gói Roblox Shader Pack.",
+          step1_title: "Cài đặt phần mềm (.exe)",
+          step1_desc: "Tải <code>ai_lo_Setup.exe</code> (tự động nhấn chuột) hoặc <strong>AiloStrap</strong> (<code>rb_ai_strap_setup.exe</code> — tùy chỉnh FastFlag) rồi mở file để cài đặt. Nếu gặp SmartScreen, chọn <em>More info → Run anyway</em>.",
+          step2_title: "Giải nén gói Shader (.zip)",
+          step2_desc: "Chọn 1 trong 4 gói Shader phù hợp với cấu hình máy, giải nén file <code>.zip</code> để lấy toàn bộ 5 file <code>.pack</code>.",
+          step3_title: "Chép vào thư mục Roblox",
+          step3_desc: "Chép các file <code>.pack</code> đã giải nén vào thư mục <code>shaders</code> của Roblox (hoặc nạp qua FastFlag/AiloStrap) và khởi động lại game.",
+          footer_copy: "© 2026 <strong>AiloStrap</strong> — Phân phối chính thức <strong>AiloStrap</strong>, <strong>ai_lo</strong> &amp; <strong>Roblox Shader Pack</strong>.",
+          footer_top: "Về đầu trang ↑"
+        },
+        en: {
+          title: "AiloStrap — Roblox FastFlag, ai_lo & Roblox Shader Pack",
+          nav_apps: "Software",
+          nav_shaders: "Roblox Shaders",
+          nav_install: "Guide",
+          nav_cta: "Download Center",
+          hero_pill: "Windows 10 / 11 (64-bit) • Performance Tools &amp; Shader Packs",
+          hero_h1: '<span class="gradient-text">AiloStrap</span> Tools Ecosystem',
+          hero_desc: 'Download the official installers for <strong>ai_lo</strong> (Auto Clicker), <strong>AiloStrap</strong> (Roblox FastFlag customizer), and 4 <strong>Roblox Shader Packs</strong> pre-bundled with all 5 backends (D3D11, D3D10, D3D10.1, GLSL3, Vulkan Desktop).',
+          hero_btn_apps: "Download Software (.exe)",
+          hero_btn_shaders: "Watch Demo &amp; Shaders (.zip)",
+          apps_title: "Windows Software",
+          apps_sub: "Two standalone tools — pick the installer that fits your needs.",
+          ailo_vendor: "By HH Tools • v1.0 • Auto Clicker",
+          badge_ready: "Ready",
+          ailo_desc: "Lightweight <strong>Auto Clicker</strong> utility for Windows, packaged from HH Tools. One-click install, instant toggle, and no manual environment setup required.",
+          spec_filename: "File name",
+          spec_size: "File size",
+          spec_os: "Operating system",
+          ailo_btn_title: "Download ai_lo_Setup.exe (Auto Clicker)",
+          ailo_btn_sub: "Auto Clicker • Version 1.0 • 21.4 MB",
+          strap_vendor: "Roblox Bootstrapper &amp; FastFlag • rb_ai_strap",
+          strap_desc: "Dedicated <strong>Roblox Bootstrapper &amp; FastFlag (FFlag) customizer</strong> for Windows. Supports quick setup, FPS optimization, and intuitive Roblox profile management.",
+          strap_btn_title: "Download AiloStrap (Setup)",
+          strap_btn_sub: "Roblox FastFlag Customizer • 64.6 MB",
+          shaders_title: "Roblox Shader Pack (4 Optimization Tiers)",
+          shaders_sub: 'Each <code>.zip</code> archive bundles all 5 renderers (<strong>D3D11</strong>, <strong>D3D10</strong>, <strong>D3D10.1</strong>, <strong>GLSL3</strong>, and <strong>Vulkan Desktop</strong>) with recalculated <code>.pack</code> checksums.',
+          video_pill: "Live Demo Video",
+          video_title: "Preview Shader Smoothing &amp; Optimization",
+          video_desc: "This clip demonstrates surface-detail smoothing (LOD bias) to reduce GPU load while keeping UI crisp and main scene brightness stable in Roblox.",
+          video_li_1: "All 5 renderers included: <code>shaders_d3d11.pack</code>, <code>d3d10</code>, <code>d3d10_1</code>, <code>glsl3</code>, <code>vulkan_desktop</code>",
+          video_li_2: "2 blur levels: <strong>32px</strong> (LOD bias +5.0) and <strong>1px</strong> (LOD bias +10.0)",
+          video_li_3: "Choose 100% original effects or 0% Particle 3D, Trail, SunRays &amp; Bloom",
+          s1_badge: "Tier 1 • 32px",
+          s1_desc: "<strong>32px</strong> level (<code>LOD bias +5.0</code>, <code>grad * 32.0</code>), keeping <strong>100%</strong> of original in-game effects.",
+          s1_btn: "Download bias5_32px.zip",
+          s2_badge: "Tier 2 • 32px + 0% FX",
+          s2_desc: "<strong>32px</strong> level (<code>LOD bias +5.0</code>, <code>grad * 32.0</code>), <strong>0% effects</strong> (zeroes 3D Particles except UI, Trail, SunRays &amp; Bloom).",
+          s2_btn: "Download bias5_32px_0percent.zip",
+          s3_badge: "Tier 3 • 1px",
+          s3_desc: "<strong>1px</strong> level (<code>LOD bias +10.0</code>, <code>grad * 1024.0</code>), keeping <strong>100%</strong> of original in-game effects.",
+          s3_btn: "Download bias10_1px.zip",
+          s4_badge: "Tier 4 • 1px + 0% FX",
+          s4_desc: "<strong>1px</strong> level (<code>LOD bias +10.0</code>, <code>grad * 1024.0</code>), <strong>0% effects</strong> (3D Particles except UI, Trail, SunRays &amp; Bloom).",
+          s4_btn: "Download bias10_1px_0percent.zip",
+          s_pack_5: "All 5 <code>.pack</code> files bundled",
+          s_keep_fx: "Keeps Particle, Trail, SunRays &amp; Bloom",
+          s_keep_ui: "Preserves main scene brightness &amp; UI",
+          install_title: "Quick Installation Guide",
+          install_sub: "Applies to both software installers and Roblox Shader Packs.",
+          step1_title: "Install Software (.exe)",
+          step1_desc: "Download <code>ai_lo_Setup.exe</code> (Auto Clicker) or <strong>AiloStrap</strong> (<code>rb_ai_strap_setup.exe</code> — FastFlag customizer) and run it. If SmartScreen appears, click <em>More info → Run anyway</em>.",
+          step2_title: "Extract Shader Pack (.zip)",
+          step2_desc: "Pick one of the 4 Shader Packs suited for your PC and extract the <code>.zip</code> to get all 5 <code>.pack</code> files.",
+          step3_title: "Copy to Roblox Folder",
+          step3_desc: "Copy the extracted <code>.pack</code> files into Roblox's <code>shaders</code> folder (or load via AiloStrap) and restart the game.",
+          footer_copy: "© 2026 <strong>AiloStrap</strong> — Official distribution for <strong>AiloStrap</strong>, <strong>ai_lo</strong> &amp; <strong>Roblox Shader Pack</strong>.",
+          footer_top: "Back to top ↑"
+        }
+      };
+
+      let currentLang = localStorage.getItem("ailostrap_lang") === "en" ? "en" : "vi";
+      const toggleBtn = document.getElementById("lang-toggle");
+
+      function applyLanguage(lang) {
+        const dict = translations[lang] || translations.vi;
+        document.documentElement.lang = lang;
+        document.title = dict.title;
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key] !== undefined) {
+            el.innerHTML = dict[key];
+          }
+        });
+        document.querySelectorAll("#lang-toggle .lang-opt").forEach((opt) => {
+          opt.classList.toggle("active", opt.getAttribute("data-lang") === lang);
+        });
+        localStorage.setItem("ailostrap_lang", lang);
+      }
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener("click", () => {
+          currentLang = currentLang === "vi" ? "en" : "vi";
+          applyLanguage(currentLang);
+        });
+      }
+
+      applyLanguage(currentLang);
+    })();
+  </script>
 </body>
 </html>
