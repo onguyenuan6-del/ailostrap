@@ -47,6 +47,9 @@
       opacity: 1;
       color: #60a5fa;
     }
+    .app-demo-wrap {
+      margin-top: 32px;
+    }
   </style>
 </head>
 <body>
@@ -68,6 +71,7 @@
 
       <nav class="nav-links" aria-label="Điều hướng chính">
         <a href="#apps" data-i18n="nav_apps">Phần mềm</a>
+        <a href="#demo" data-i18n="nav_demo">Video hướng dẫn</a>
         <a href="#shaders" data-i18n="nav_shaders">Roblox Shaders</a>
         <a href="#install" data-i18n="nav_install">Hướng dẫn</a>
       </nav>
@@ -110,8 +114,8 @@
           <a href="#apps" class="btn btn-lg btn-primary" data-i18n="hero_btn_apps">
             Tải phần mềm (.exe)
           </a>
-          <a href="#shaders" class="btn btn-lg btn-secondary" data-i18n="hero_btn_shaders">
-            Xem demo &amp; tải Shader (.zip)
+          <a href="#demo" class="btn btn-lg btn-secondary" data-i18n="hero_btn_demo">
+            Xem video hướng dẫn
           </a>
         </div>
 
@@ -208,7 +212,7 @@
               </div>
               <div class="spec-row">
                 <span data-i18n="spec_size">Dung lượng</span>
-                <strong>38,55 MB</strong>
+                <strong>38,6 MB</strong>
               </div>
               <div class="spec-row">
                 <span data-i18n="spec_os">Hệ điều hành</span>
@@ -216,7 +220,7 @@
               </div>
             </div>
 
-            <a href="https://github.com/onguyenuan6-del/ailostrap/releases/download/v1.0/rb_ai_strap_setup.exe" download="rb_ai_strap_setup.exe" class="btn btn-lg btn-primary btn-block download-trigger" data-label="rb_ai_strap_setup.exe (38,55 MB)">
+            <a href="https://github.com/onguyenuan6-del/ailostrap/releases/download/v1.0/rb_ai_strap_setup.exe" download="rb_ai_strap_setup.exe" class="btn btn-lg btn-primary btn-block download-trigger" data-label="rb_ai_strap_setup.exe (38,6 MB)">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                 <polyline points="7 10 12 15 17 10" />
@@ -224,10 +228,32 @@
               </svg>
               <span>
                 <strong data-i18n="strap_btn_title">Tải về AiloStrap (Setup)</strong>
-                <small data-i18n="strap_btn_sub">Tùy chỉnh Roblox FastFlag • 38,55 MB</small>
+                <small data-i18n="strap_btn_sub">Tùy chỉnh Roblox FastFlag • 38,6 MB</small>
               </span>
             </a>
           </article>
+        </div>
+
+        <div id="demo" class="video-showcase app-demo-wrap">
+          <div class="video-meta">
+            <span class="pill-small" data-i18n="app_demo_pill">Video Cài Đặt &amp; Test Thực Tế</span>
+            <h3 data-i18n="app_demo_title">Cách cài đặt &amp; sử dụng AiloStrap (rb_ai_strap)</h3>
+            <p data-i18n="app_demo_desc">
+              Video hướng dẫn từ lúc cài đặt <code>rb_ai_strap_setup.exe</code>, chọn ổ đĩa, chỉnh Graphics / FastFlags, áp dụng Shader Mod (<code>1px</code>) và test trực tiếp trong Roblox.
+            </p>
+            <ul class="video-highlights">
+              <li data-i18n="app_demo_li_1">Hỗ trợ chuyển đổi ngôn ngữ <strong>Tiếng Việt / English</strong> ngay trong app</li>
+              <li data-i18n="app_demo_li_2">Chỉnh FPS, Graphics Global Settings, FastFlags &amp; cài Roblox trực tiếp</li>
+              <li data-i18n="app_demo_li_3">So sánh thực tế giữa <strong>0.0% effects</strong> và <strong>100% effects</strong></li>
+            </ul>
+          </div>
+
+          <div class="video-frame">
+            <video controls muted playsinline preload="metadata" aria-label="Video hướng dẫn cài đặt và sử dụng AiloStrap">
+              <source src="media/ailostrap-demo.mp4" type="video/mp4" />
+              Trình duyệt của bạn không hỗ trợ phát video HTML5.
+            </video>
+          </div>
         </div>
       </div>
     </section>
@@ -385,6 +411,7 @@
         vi: {
           title: "AiloStrap — Roblox FastFlag, ai_lo & Roblox Shader Pack",
           nav_apps: "Phần mềm",
+          nav_demo: "Video hướng dẫn",
           nav_shaders: "Roblox Shaders",
           nav_install: "Hướng dẫn",
           nav_cta: "Trung tâm tải về",
@@ -392,7 +419,7 @@
           hero_h1: 'Hệ sinh thái công cụ <span class="gradient-text">AiloStrap</span>',
           hero_desc: 'Tải về bộ cài đặt chính thức cho <strong>ai_lo</strong> (tự động nhấn chuột), <strong>AiloStrap</strong> (tùy chỉnh Roblox FastFlag) cùng 4 gói <strong>Roblox Shader Pack</strong> đã đóng gói đủ 5 backend (D3D11, D3D10, D3D10.1, GLSL3, Vulkan Desktop).',
           hero_btn_apps: "Tải phần mềm (.exe)",
-          hero_btn_shaders: "Xem demo &amp; tải Shader (.zip)",
+          hero_btn_demo: "Xem video hướng dẫn",
           hero_meta_1: "Tải trực tiếp qua GitHub Releases",
           apps_title: "Phần mềm dành cho Windows",
           apps_sub: "Hai công cụ độc lập — chọn tải bộ cài đặt phù hợp với nhu cầu sử dụng của bạn.",
@@ -407,7 +434,13 @@
           strap_vendor: "Roblox Bootstrapper &amp; FastFlag • rb_ai_strap",
           strap_desc: "Công cụ <strong>Roblox Bootstrapper</strong> chuyên dụng giúp <strong>tùy chỉnh FastFlag (FFlag)</strong>, tối ưu FPS, tinh chỉnh đồ họa và quản lý cấu hình Roblox trực quan trên Windows.",
           strap_btn_title: "Tải về AiloStrap (Setup)",
-          strap_btn_sub: "Tùy chỉnh Roblox FastFlag • 38,55 MB",
+          strap_btn_sub: "Tùy chỉnh Roblox FastFlag • 38,6 MB",
+          app_demo_pill: "Video Cài Đặt &amp; Test Thực Tế",
+          app_demo_title: "Cách cài đặt &amp; sử dụng AiloStrap (rb_ai_strap)",
+          app_demo_desc: "Video hướng dẫn từ lúc cài đặt <code>rb_ai_strap_setup.exe</code>, chọn ổ đĩa, chỉnh Graphics / FastFlags, áp dụng Shader Mod (<code>1px</code>) và test trực tiếp trong Roblox.",
+          app_demo_li_1: "Hỗ trợ chuyển đổi ngôn ngữ <strong>Tiếng Việt / English</strong> ngay trong app",
+          app_demo_li_2: "Chỉnh FPS, Graphics Global Settings, FastFlags &amp; cài Roblox trực tiếp",
+          app_demo_li_3: "So sánh thực tế giữa <strong>0.0% effects</strong> và <strong>100% effects</strong>",
           shaders_title: "Roblox Shader Pack (4 mức tối ưu)",
           shaders_sub: 'Mỗi gói <code>.zip</code> đã gộp sẵn cả 5 bản <strong>D3D11</strong>, <strong>D3D10</strong>, <strong>D3D10.1</strong>, <strong>GLSL3</strong> và <strong>Vulkan Desktop</strong> với checksum <code>.pack</code> đã được tính lại đầy đủ.',
           video_pill: "Video Demo Thực Tế",
@@ -445,6 +478,7 @@
         en: {
           title: "AiloStrap — Roblox FastFlag, ai_lo & Roblox Shader Pack",
           nav_apps: "Software",
+          nav_demo: "Tutorial Video",
           nav_shaders: "Roblox Shaders",
           nav_install: "Guide",
           nav_cta: "Download Center",
@@ -452,7 +486,7 @@
           hero_h1: '<span class="gradient-text">AiloStrap</span> Tools Ecosystem',
           hero_desc: 'Download the official installers for <strong>ai_lo</strong> (Auto Clicker), <strong>AiloStrap</strong> (Roblox FastFlag customizer), and 4 <strong>Roblox Shader Packs</strong> pre-bundled with all 5 backends (D3D11, D3D10, D3D10.1, GLSL3, Vulkan Desktop).',
           hero_btn_apps: "Download Software (.exe)",
-          hero_btn_shaders: "Watch Demo &amp; Shaders (.zip)",
+          hero_btn_demo: "Watch Tutorial Video",
           hero_meta_1: "Direct download via GitHub Releases",
           apps_title: "Windows Software",
           apps_sub: "Two standalone tools — pick the installer that fits your needs.",
@@ -467,7 +501,13 @@
           strap_vendor: "Roblox Bootstrapper &amp; FastFlag • rb_ai_strap",
           strap_desc: "Dedicated <strong>Roblox Bootstrapper</strong> for <strong>FastFlag (FFlag) customization</strong>, FPS optimization, graphics tweaking, and intuitive Roblox profile management on Windows.",
           strap_btn_title: "Download AiloStrap (Setup)",
-          strap_btn_sub: "Roblox FastFlag Customizer • 38.55 MB",
+          strap_btn_sub: "Roblox FastFlag Customizer • 38.6 MB",
+          app_demo_pill: "Setup &amp; Live Test Video",
+          app_demo_title: "How to Install &amp; Use AiloStrap (rb_ai_strap)",
+          app_demo_desc: "Step-by-step walkthrough from installing <code>rb_ai_strap_setup.exe</code>, picking an install drive, tweaking Graphics / FastFlags, applying Shader Mod (<code>1px</code>), and testing in Roblox.",
+          app_demo_li_1: "Built-in <strong>Vietnamese / English</strong> language toggle inside the app",
+          app_demo_li_2: "Adjust FPS, Global Graphics, FastFlags &amp; install Roblox directly",
+          app_demo_li_3: "Side-by-side in-game test of <strong>0.0% effects</strong> vs <strong>100% effects</strong>",
           shaders_title: "Roblox Shader Pack (4 Optimization Tiers)",
           shaders_sub: 'Each <code>.zip</code> archive bundles all 5 renderers (<strong>D3D11</strong>, <strong>D3D10</strong>, <strong>D3D10.1</strong>, <strong>GLSL3</strong>, and <strong>Vulkan Desktop</strong>) with recalculated <code>.pack</code> checksums.',
           video_pill: "Live Demo Video",
